@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko-KR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta id="theme-color-active" name="theme-color" content="#ecebe9" />
+    <link
+      id="app-favicon"
+      rel="icon"
+      type="image/svg+xml"
+      href="%BASE_URL%favicon-light.svg"
+    />
+    <link
+      id="app-apple-touch-icon"
+      rel="apple-touch-icon"
+      href="%BASE_URL%favicon-light.svg"
+    />
+    <script>
+      (function () {
+        var base = '%BASE_URL%';
+        function applyEarlyThemeAndIcons() {
+          try {
+            var isDark = Boolean(
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            );
+            var resolved = isDark ? 'dark' : 'light';
+            var themeHex = isDark ? '#121212' : '#ecebe9';
+            document.documentElement.setAttribute('data-theme', resolved);
+            document.documentElement.style.colorScheme = resolved;
+            var tcActive = document.getElementById('theme-color-active');
+            if (tcActive) tcActive.setAttribute('content', themeHex);
+            var favicon = document.getElementById('app-favicon');
+            if (favicon) {
+              favicon.setAttribute('href', base + (isDark ? 'favicon-dark.svg' : 'favicon-light.svg'));
+            }
+          } catch (e) {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        }
+        applyEarlyThemeAndIcons();
+        document.addEventListener('DOMContentLoaded', applyEarlyThemeAndIcons);
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) mq.addEventListener('change', applyEarlyThemeAndIcons);
+          else if (mq.addListener) mq.addListener(applyEarlyThemeAndIcons);
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Noto+Serif+KR:wght@200..900&family=Noto+Serif:ital,opsz,wght@0,6..144,200..900&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <title>개인정보 처리방침</title>
+    <meta name="description" content="수능타임 개인정보 처리방침" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="개인정보 처리방침" />
+    <meta property="og:description" content="수능타임 개인정보 처리방침" />
+    <meta name="version" content="1.0.17278.20261129001045" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
